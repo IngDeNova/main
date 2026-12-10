@@ -1,13 +1,21 @@
 # Come aggiornare il sito
 
-Il sito è fatto di quattro file. Ne toccherai uno solo:
+Il sito ha l'aspetto di una **scrivania**: cartelle, file, finestre e dock. Tutti i contenuti arrivano da un solo file:
 
 | File | A cosa serve | Lo modifico? |
 |---|---|---|
-| `contenuti.js` | Tutti i testi, i progetti, i contatti, le referenze | **Sì, sempre da qui** |
-| `index.html` | Scheletro della pagina | No |
-| `stile.css` | Aspetto grafico | No |
-| `app.js` | Motore che costruisce le pagine | No |
+| `contenuti.js` | Tutti i testi, i progetti, i contatti, le referenze, il Taccuino | **Sì, sempre da qui** |
+| `index.html` | Scheletro della scrivania | No |
+| `scrivania.css` | Aspetto grafico della scrivania | No |
+| `scrivania.js` | Motore della scrivania | No |
+| `classico.html`, `stile.css`, `app.js` | La versione precedente del sito, ancora raggiungibile da Contatti → "Versione classica" | No |
+
+Come i contenuti diventano scrivania:
+- ogni **sezione** (`SEZIONI`) è una cartella sul desktop; ogni **progetto** è una sottocartella con le sue foto;
+- `ESPERIENZE`, `FORMAZIONE` e `LINGUE` sono il file **Curriculum.pdf**; se compili `cvPdf`, dentro compare il pulsante per scaricare il PDF vero;
+- la formazione con la `nota` (la tesi) diventa il file **Bivacco.dwg**;
+- `REFERENZE` è la cartella **Referenze**; `TACCUINO` (in fondo al file) è la cartella **Taccuino**, cioè il blog;
+- lo sfondo del desktop è la `copertina` della prima sezione.
 
 Le foto stanno nella cartella `docs/` del repository, una sottocartella per progetto.
 Non serve nessun programma: tutto si fa dal sito di GitHub (anche dal telefono).
@@ -137,10 +145,11 @@ Le sezioni sono tre. Per aggiungerne una, copia un blocco dentro `SEZIONI`, dagl
 ## Struttura del repository
 
 ```
-index.html          scheletro del sito
-stile.css           grafica
-app.js              motore
+index.html          scheletro della scrivania
+scrivania.css       grafica
+scrivania.js        motore
 contenuti.js        ← l'unico file da modificare
+classico.html       versione precedente (usa stile.css e app.js)
 font/               caratteri tipografici
 docs/<codice>/      le foto, una cartella per progetto
 google2d904c41fdf14409.html   verifica di Google: non cancellare

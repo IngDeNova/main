@@ -695,3 +695,15 @@ const REFERENZE = [
     responsabile: "https://www.linkedin.com/in/daniele-gualdi-0a412092/"
   }
 ];
+
+/* ---------------------------------------------------------------------
+   TACCUINO — il blog (cartella "Taccuino" sulla scrivania).
+   Per ora è vuoto. Per pubblicare un articolo copia questo blocco dentro le [ ]:
+   {
+     data: "12 gennaio 2027",
+     titolo: { it: "Titolo dell'articolo", en: "Article title" },
+     testo: { it: "Testo in italiano.", en: "Text in English." }
+   },
+   --------------------------------------------------------------------- */
+const TACCUINO = [
+];
