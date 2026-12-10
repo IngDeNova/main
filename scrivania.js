@@ -51,7 +51,14 @@
     riduci: { it: "Riduci", en: "Minimise" },
     progetti: { it: "progetti", en: "projects" },
     link: { it: "Collegamenti", en: "Links" },
-    versione_classica: { it: "Versione classica del sito", en: "Classic version of the site" }
+    versione_classica: { it: "Versione classica del sito", en: "Classic version of the site" },
+    apri_prog: { it: "Apri", en: "Open" },
+    riservati: { it: "progetti riservati", en: "private projects" },
+    riservati_t: { it: "Alcuni progetti sono riservati.", en: "Some projects are private." },
+    password: { it: "Password", en: "Password" },
+    sblocca: { it: "Sblocca", en: "Unlock" },
+    sbagliata: { it: "Password non corretta.", en: "Wrong password." },
+    blocca: { it: "Blocca di nuovo", en: "Lock again" }
   };
   function t(x) {
     if (x == null) return "";
@@ -90,6 +97,9 @@
   var LIN = g("LINGUE") || [];
   var REF = g("REFERENZE") || [];
   var TAC = g("TACCUINO") || [];
+  var CODICE = g("codiceTaccuino") || "";
+  var sbloccato = false;
+  try { sbloccato = sessionStorage.getItem("gt-taccuino") === CODICE && !!CODICE; } catch (e) {}
   var C = (OK && SITO.contatti) || {};
   var COLORI = ["#E07A3F", "#4C86C9", "#8FB07A", "#B79A3B", "#9C6BB0", "#3E9C9C"];
 
@@ -231,13 +241,45 @@
         ]);
       }))], stato: REF.length + " " + u("elementi")
     };
-    if (id === "taccuino") return {
-      percorso: "~/" + u("taccuino") + "/", titolo: u("taccuino"),
-      corpo: TAC.length
-        ? [el("div", { class: "righe" }, TAC.map(function (a) { return el("div", { class: "riga" }, [el("div", { class: "q", text: t(a.data) }), el("div", { class: "t", text: t(a.titolo) }), el("p", { text: t(a.testo) })]); }))]
-        : [el("div", { class: "vuoto", style: "white-space:pre-line", text: u("taccuino_vuoto") })],
-      stato: TAC.length + " " + u("elementi")
-    };
+    if (id === "taccuino") {
+      var pubblici = TAC.filter(function (a) { return !a.protetto; });
+      var riservati = TAC.filter(function (a) { return a.protetto; });
+      var visibili = sbloccato ? TAC : pubblici;
+      var voce = function (a) {
+        return el("div", { class: "riga" }, [
+          el("div", { class: "q", text: t(a.data) + (a.categoria ? " · " + t(a.categoria) : "") }),
+          el("div", { class: "t", text: t(a.titolo) }),
+          a.testo ? el("p", { text: t(a.testo) }) : null,
+          a.link ? el("div", { class: "bottoni" }, [el("a", { class: "bottone pieno", href: a.link, target: "_blank", rel: "noopener", text: u("apri_prog") + " ↗" })]) : null
+        ]);
+      };
+      var corpo = [];
+      if (riservati.length && !sbloccato) {
+        var msg = el("p", { class: "meta", style: "color:#b23a2c", text: "" });
+        var campo = el("input", { type: "password", id: "pw-taccuino", autocomplete: "off", class: "campo", "aria-label": u("password") });
+        var form = el("form", { class: "sblocco", onsubmit: function (e) {
+          e.preventDefault();
+          verifica(campo.value, function (ok) {
+            if (ok) { sbloccato = true; try { sessionStorage.setItem("gt-taccuino", CODICE); } catch (x) {} ricostruisci("taccuino"); }
+            else { msg.textContent = u("sbagliata"); campo.select(); }
+          });
+        } }, [
+          el("span", { class: "lucchetto", "aria-hidden": "true" }),
+          el("div", { class: "sblocco-testo" }, [
+            el("strong", { text: u("riservati_t") }),
+            el("span", { class: "meta", text: riservati.length + " " + u("riservati") })
+          ]),
+          el("label", { for: "pw-taccuino", class: "nascosto", text: u("password") }),
+          campo,
+          el("button", { type: "submit", class: "bottone pieno", text: u("sblocca") })
+        ]);
+        corpo.push(form, msg);
+      }
+      if (visibili.length) corpo.push(el("div", { class: "righe" }, visibili.map(voce)));
+      else if (!riservati.length) corpo.push(el("div", { class: "vuoto", style: "white-space:pre-line", text: u("taccuino_vuoto") }));
+      if (sbloccato && riservati.length) corpo.push(el("div", { class: "bottoni" }, [el("button", { type: "button", class: "bottone", onclick: function () { sbloccato = false; try { sessionStorage.removeItem("gt-taccuino"); } catch (x) {} ricostruisci("taccuino"); }, text: u("blocca") })]));
+      return { percorso: "~/" + u("taccuino") + "/", titolo: u("taccuino"), corpo: corpo, stato: visibili.length + " " + u("elementi") };
+    }
     if (id === "contatti") return {
       percorso: "~/" + u("contatti"), titolo: u("scrivi"),
       corpo: [
@@ -268,6 +310,19 @@
       "END:VCARD"].filter(Boolean).join("\r\n");
     var a = el("a", { href: URL.createObjectURL(new Blob([v], { type: "text/vcard" })), download: (SITO.nome || "contatto").replace(/\s+/g, "_") + ".vcf" });
     document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  function verifica(testo, fatto) {
+    var v = String(testo || "").trim().toLowerCase();
+    if (!window.crypto || !crypto.subtle || !window.TextEncoder) { fatto(false); return; }
+    crypto.subtle.digest("SHA-256", new TextEncoder().encode(v)).then(function (buf) {
+      var h = Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+      fatto(h === CODICE);
+    }, function () { fatto(false); });
+  }
+  function ricostruisci(id) {
+    var vecchia = nodi[id], nuova = costruisci(id);
+    if (vecchia && nuova) { box.replaceChild(nuova, vecchia); nodi[id] = nuova; disponi(); }
   }
 
   /* ---------- gestione finestre ---------- */

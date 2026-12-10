@@ -229,3 +229,12 @@ a { color: inherit; }
 .q.q-cestino { background: rgba(243, 239, 230, .18); }
 .q-cestino .cestino { width: 24px; height: 30px; border-width: 2px; border-top-width: 4px; margin: 0; }
 @media (max-width: 760px) { .q-cestino .cestino { width: 20px; height: 25px; } }
+
+/* ---------- Taccuino: sblocco ---------- */
+.sblocco { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; padding: 16px; border: 1px dashed var(--linea); border-radius: 10px; background: #fff; }
+.sblocco-testo { flex: 1 1 200px; display: flex; flex-direction: column; }
+.sblocco-testo .meta { margin: 2px 0 0; }
+.campo { flex: 1 1 160px; min-height: 44px; padding: 0 12px; border: 1px solid var(--linea); border-radius: 10px; font: inherit; font-size: 16px; background: var(--carta); color: var(--inchiostro); }
+.lucchetto { position: relative; width: 22px; height: 18px; margin-top: 10px; border-radius: 3px; background: var(--inchiostro); flex: 0 0 auto; }
+.lucchetto::before { content: ""; position: absolute; left: 4px; top: -11px; width: 10px; height: 12px; border: 3px solid var(--inchiostro); border-bottom: 0; border-radius: 8px 8px 0 0; }
+.nascosto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

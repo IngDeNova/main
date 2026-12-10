@@ -719,13 +719,97 @@ const REFERENZE = [
 ];
 
 /* ---------------------------------------------------------------------
-   TACCUINO — il blog (cartella "Taccuino" sulla scrivania).
-   Per ora è vuoto. Per pubblicare un articolo copia questo blocco dentro le [ ]:
-   {
-     data: "12 gennaio 2027",
-     titolo: { it: "Titolo dell'articolo", en: "Article title" },
-     testo: { it: "Testo in italiano.", en: "Text in English." }
-   },
+   TACCUINO — il blog e i progetti personali (cartella "Taccuino" sulla scrivania).
+   L'ordine qui è l'ordine in pagina: metti in alto i più recenti.
+     data       → testo libero
+     categoria  → it / en (facoltativa)
+     titolo, testo → it / en (o una stringa sola, vale per entrambe)
+     link       → (facoltativo) indirizzo della pagina: aggiunge il pulsante "Apri"
+     protetto   → true = visibile solo dopo la password del Taccuino.
+                  Togli la riga (o metti false) per renderlo visibile a tutti.
+   La password del Taccuino è salvata qui sotto, cifrata, in "codiceTaccuino".
+   Per cambiarla chiedi a Claude: va trasformata in un codice (SHA-256).
+   NB: la password nasconde le schede sul sito, ma chi conosce l'indirizzo
+   diretto di una pagina la apre comunque.
    --------------------------------------------------------------------- */
+const codiceTaccuino = "a49c1d0380688dd9e1898df37e8a7f9e7747212a5b47494173bd2e4a91452fb7";
+
 const TACCUINO = [
+  {
+    data: { it: "novembre 2026", en: "November 2026" },
+    categoria: { it: "Progetto personale", en: "Personal project" },
+    titolo: "Cyberwar 100",
+    testo: {
+      it: "100 minigiochi a tema guerra cibernetica: crittografia, hacking, difesa, analisi e intelligence. Sito statico (solo HTML, CSS e JavaScript, nessun server); i giochi completati restano salvati nel browser di chi gioca.",
+      en: "100 cyber-warfare mini-games: cryptography, hacking, defence, analysis and intelligence. Static site (HTML, CSS and JavaScript only, no server); completed games are remembered in the player's browser."
+    },
+    link: "giochi/",
+    protetto: true
+  },
+  {
+    data: { it: "ottobre 2025", en: "October 2025" },
+    categoria: { it: "Sito web", en: "Website" },
+    titolo: "TakticalCamp Etna",
+    testo: {
+      it: "Sito di TakticalCamp Etna: avventura e training in Sicilia, con attività, gallery, prenotazioni, news, FAQ e contatti, in italiano e inglese.",
+      en: "Website for TakticalCamp Etna: adventure and training in Sicily, with activities, gallery, bookings, news, FAQ and contacts, in Italian and English."
+    },
+    link: "takticalcampetna.html",
+    protetto: true
+  },
+  {
+    data: { it: "ottobre 2025", en: "October 2025" },
+    categoria: { it: "Sito web", en: "Website" },
+    titolo: { it: "TakticalCampEtna — versione outdoor camp", en: "TakticalCampEtna — outdoor camp version" },
+    testo: {
+      it: "Altra versione del sito: campi outdoor, sport e formazione esperienziale sull'Etna (Ragalna) per giovani, famiglie e scuole, con prenotazioni e area \"Le mie prenotazioni\".",
+      en: "Another version of the site: outdoor camps, sport and experiential training on Mount Etna (Ragalna) for young people, families and schools, with bookings and a \"My bookings\" area."
+    },
+    link: "etnarebels.html",
+    protetto: true
+  },
+  {
+    data: { it: "aprile 2025", en: "April 2025" },
+    categoria: { it: "Per il mio sport", en: "For my sport" },
+    titolo: { it: "Console nucleare sovietica", en: "Soviet nuclear console" },
+    testo: {
+      it: "Finta console di lancio in stile sovietico, con codici che scorrono, effetto CRT e glitch: un progetto divertente per il mio sport.",
+      en: "A mock Soviet-style launch console with scrolling codes, CRT and glitch effects: a fun project for my sport."
+    },
+    link: "sonuco.html",
+    protetto: true
+  },
+  {
+    data: { it: "aprile 2025", en: "April 2025" },
+    categoria: { it: "Per il mio sport", en: "For my sport" },
+    titolo: { it: "Piattaforma di lancio — variante A", en: "Launch platform — version A" },
+    testo: {
+      it: "Pannello in russo per un finto lancio: si inseriscono velocità, zenit, azimut e distanze, e il pannello dà esito positivo o negativo. Un progetto divertente per il mio sport.",
+      en: "A Russian-language panel for a mock launch: enter speed, zenith, azimuth and distances, and it returns a positive or negative result. A fun project for my sport."
+    },
+    link: "sibaco.html",
+    protetto: true
+  },
+  {
+    data: { it: "aprile 2025", en: "April 2025" },
+    categoria: { it: "Per il mio sport", en: "For my sport" },
+    titolo: { it: "Piattaforma di lancio — variante B", en: "Launch platform — version B" },
+    testo: {
+      it: "Seconda versione dello stesso pannello di lancio, con un'impaginazione diversa.",
+      en: "A second version of the same launch panel, with a different layout."
+    },
+    link: "sibama.html",
+    protetto: true
+  },
+  {
+    data: { it: "ottobre 2024", en: "October 2024" },
+    categoria: { it: "Strumento", en: "Tool" },
+    titolo: { it: "Modulo di valutazione collaboratori", en: "Contractor evaluation form" },
+    testo: {
+      it: "Scheda per valutare artigiani e imprese collaboratrici: specializzazione, esperienza, certificazioni e altre voci.",
+      en: "A form for evaluating craftsmen and contractor firms: specialisation, experience, certifications and more."
+    },
+    link: "evaluation.html",
+    protetto: true
+  }
 ];
