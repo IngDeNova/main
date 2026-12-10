@@ -31,8 +31,8 @@ const SITO = {
 
   // Testo di presentazione in home
   presentazione: {
-    it: "Laureato magistrale in Ingegneria Edile-Architettura all'Università di Catania e geometra abilitato, iscritto all'Albo. Dal 2012 lavoro tra studio tecnico, cantiere e ricerca: direzione lavori e riqualificazione energetica nell'ambito del Superbonus 110%, sicurezza cantieri, pratiche edilizie e catastali, e la progettazione e realizzazione del telaio in alluminio di un veicolo solare per la Bridgestone World Solar Challenge 2025. Da novembre 2025 sono titolare dello Studio Tecnico Terranova a Paternò (CT).",
-    en: "MSc in Building Engineering and Architecture from the University of Catania and licensed surveyor (Geometra), registered member of the professional board. Since 2012 I have worked across technical practice, construction sites and research: works supervision and energy retrofits under Italy's Superbonus 110% scheme, site safety, building and cadastral permits, and the design and hands-on welding of the aluminium chassis of a solar car for the Bridgestone World Solar Challenge 2025. Since November 2025 I run Studio Tecnico Terranova in Paternò, Sicily."
+    it: "Laureato magistrale in Ingegneria Edile-Architettura all'Università di Catania e geometra abilitato, iscritto all'Albo. Dal 2012 lavoro tra studio tecnico, cantiere e ricerca: direzione lavori e riqualificazione energetica nell'ambito del Superbonus 110%, sicurezza cantieri, pratiche edilizie e catastali, e la progettazione e realizzazione del telaio in alluminio di un veicolo solare per la Bridgestone World Solar Challenge 2025. Da novembre 2025 sono titolare dello Studio Tecnico Terranova a Paternò (CT) e da ottobre 2026 sono impiegato tecnico O&M Stazioni in Terna, sulle stazioni elettriche di alta e altissima tensione dell'area di Catania.",
+    en: "MSc in Building Engineering and Architecture from the University of Catania and licensed surveyor (Geometra), registered member of the professional board. Since 2012 I have worked across technical practice, construction sites and research: works supervision and energy retrofits under Italy's Superbonus 110% scheme, site safety, building and cadastral permits, and the design and hands-on welding of the aluminium chassis of a solar car for the Bridgestone World Solar Challenge 2025. Since November 2025 I run Studio Tecnico Terranova in Paternò, Sicily, and since October 2026 I have been an O&M Substations technical officer at Terna, working on high and extra-high voltage substations in the Catania area."
   },
 
   contatti: {
@@ -370,6 +370,28 @@ const PROGETTI = [
      vedi      → (facoltativo) codice di un progetto: aggiunge "Vedi le foto"
    --------------------------------------------------------------------- */
 const ESPERIENZE = [
+  {
+    periodo: { it: "ott 2026 – oggi", en: "Oct 2026 – present" },
+    ruolo: { it: "Impiegato tecnico O&M Stazioni", en: "O&M Substations technical officer" },
+    ente: "Terna SpA",
+    luogo: { it: "Misterbianco (CT)", en: "Misterbianco, Sicily" },
+    attivita: {
+      it: [
+        "Attività tecnica nell'ambito Operation & Maintenance delle stazioni elettriche di alta e altissima tensione",
+        "Progettazione e realizzazione di opere civili per stazioni e opere accessorie",
+        "Gestione di interventi di rinnovo e manutenzione",
+        "Supervisione in campo delle attività sui cantieri dell'area di Catania e province limitrofe",
+        "Controllo delle prescrizioni di sicurezza ai sensi del D.Lgs. 81/2008"
+      ],
+      en: [
+        "Technical work in Operation & Maintenance of high and extra-high voltage electrical substations",
+        "Design and construction of civil works for substations and ancillary works",
+        "Management of renewal and maintenance works",
+        "On-site supervision of works across the Catania area and neighbouring provinces",
+        "Safety compliance checks under Italian Legislative Decree 81/2008"
+      ]
+    }
+  },
   {
     periodo: { it: "nov 2025 – oggi", en: "Nov 2025 – present" },
     ruolo: { it: "Titolare", en: "Owner" },

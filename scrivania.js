@@ -107,6 +107,7 @@
     if (REF.length) a.push({ id: "referenze", tipo: "cartella", c: "#7D8A80", nome: u("referenze") });
     a.push({ id: "taccuino", tipo: "cartella", c: "#B79A3B", nome: u("taccuino") });
     a.push({ id: "contatti", tipo: "file", ext: "VCF", c: "#2F6B4F", nome: u("contatti") });
+    a.push({ id: "cestino", tipo: "cestino", nome: u("cestino") });
     return a;
   }
   function disegnoIcona(i) {
@@ -376,7 +377,7 @@
     d.push({ id: "cestino", ext: "BIN", c: "#7D8580", nome: u("cestino") });
     d.forEach(function (x) {
       dock.appendChild(el("button", { type: "button", "aria-label": x.nome, title: x.nome, class: pila.indexOf(x.id) >= 0 ? "aperto" : "", onclick: function () { apri(x.id); } }, [
-        el("span", { class: "q", style: "--c:" + x.c, text: x.ext }), el("span", { class: "punto" })
+        x.id === "cestino" ? el("span", { class: "q q-cestino" }, [el("span", { class: "cestino", "aria-hidden": "true" })]) : el("span", { class: "q", style: "--c:" + x.c, text: x.ext }), el("span", { class: "punto" })
       ]));
     });
   }
